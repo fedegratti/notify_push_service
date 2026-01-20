@@ -1,6 +1,8 @@
+# frozen_string_literal: true
+
 require 'rails_helper'
-RSpec.describe Notification, type: :model do
-  let(:valid_attributes) do 
+RSpec.describe Notification do
+  let(:valid_attributes) do
     {
       phone_number: Faker::PhoneNumber.cell_phone_in_e164,
       title: Faker::Lorem.sentence,
@@ -12,7 +14,7 @@ RSpec.describe Notification, type: :model do
     context 'with valid attributes' do
       it 'is valid' do
         notification = described_class.new(valid_attributes)
-        
+
         expect(notification).to be_valid
       end
     end
